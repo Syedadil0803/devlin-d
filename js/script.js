@@ -257,7 +257,8 @@
 				videoItems = prevSlide.find("video");
 
 			for (var i = 0; i < videoItems.length; i++) {
-				videoItems[i].pause();
+				// Videos marked data-deferred-autoplay are started (and kept running) by index.html.
+				if (!videoItems[i].hasAttribute('data-deferred-autoplay')) videoItems[i].pause();
 			}
 
 			videos = nextSlide.find("video");
