@@ -30,13 +30,18 @@
   <!-- <link rel="icon" href="images/favicon-150x150.png" type="image/x-icon" /> -->
   <!-- Stylesheets-->
   <link rel="preload" href="/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/local-fonts.css" />
-  <link rel="stylesheet" href="css/bootstrap.css" />
-  <link rel="stylesheet" href="css/fonts.css" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="/css/fontawesome-6.4.0-all.min.css" />
+  <!-- Perf: hero photo is set by JS (data-slide-bg), so the browser finds it late. Preload it. -->
+  <link rel="preload" href="images/project-1-1200x800-original.webp?v=30-11-26" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/local-fonts.css?v=30-11-26" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=30-11-26" />
+  <link rel="stylesheet" href="css/icons.subset.min.css?v=30-11-26" />
+  <link rel="stylesheet" href="css/style.min.css?v=30-11-26" />
   <!-- Campaign Widgets -->
   <style>
+    /* Hero: show slide 1's white band from the first paint, before the slider script starts */
+    .swiper-slider-7:not(.swiper-container-horizontal) .swiper-slide:first-child .swiper-content-bg-1 {
+      visibility: visible; opacity: .7; top: 0; bottom: 0; transition: none;
+    }
     .ie-panel {
       display: none;
       background: #212121;
@@ -51,6 +56,30 @@
     html.ie-10 .ie-panel,
     html.lt-ie-10 .ie-panel {
       display: block;
+    }
+
+    /* Perf: with no preloader, the "Products we offer" carousel (display:none until owl loads) popped in and
+       pushed the page down. Show its items in the same 1/2/3-across layout until owl takes over. */
+    .owl-carousel.owl-style-3:not(.owl-loaded) {
+      display: flex;
+      gap: 30px;
+      overflow: hidden;
+    }
+
+    .owl-carousel.owl-style-3:not(.owl-loaded)>* {
+      flex: 0 0 100%;
+    }
+
+    @media (min-width: 576px) {
+      .owl-carousel.owl-style-3:not(.owl-loaded)>* {
+        flex-basis: calc((100% - 30px) / 2);
+      }
+    }
+
+    @media (min-width: 992px) {
+      .owl-carousel.owl-style-3:not(.owl-loaded)>* {
+        flex-basis: calc((100% - 60px) / 3);
+      }
     }
 
     /* Custom Swiper Slide Background Styling */
@@ -408,39 +437,6 @@
         height="42" width="820"
         alt="You are using an outdated browser. For a faster, safer browsing experience, upgrade for free today." /></a>
   </div>
-  <div class="preloader">
-    <div class="wrapper-triangle">
-      <div class="pen">
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="page">
     <!-- Page Header and Swiper-->
     <section class="section swiper-custom-container-3">
@@ -468,7 +464,7 @@
                   <!-- RD Navbar Brand-->
                   <!-- <div class="rd-navbar-brand"><a class="brand" href="/"><img class="brand-logo-dark" src="images/logo-default-360x98.png" alt="image" width="180" height="49"/></a></div> -->
                   <div class="rd-navbar-brand">
-                    <a class="brand" href="/"><img class="brand-logo-dark" src="images/logo-2.png" alt="devlin logo"
+                    <a class="brand" href="/"><img class="brand-logo-dark" src="images/logo-2-360.webp" alt="devlin logo"
                         width="180" height="49" /></a>
                   </div>
                 </div>
@@ -518,7 +514,7 @@
                         <ul class="rd-menu rd-navbar-dropdown">
                           <li class="rd-dropdown-item">
                             <a class="rd-dropdown-link external-link-tooltip-below"
-                              href="https://devlin-leicester.vercel.app/" target="_blank" rel="noopener noreferrer"
+                              href="https://devlinleicesterlvtflooring.co.uk/" target="_blank" rel="noopener noreferrer"
                               data-tooltip="↗ Opens our dedicated Leicester website">Leicester</a>
                           </li>
                           <li class="rd-dropdown-item">
@@ -558,26 +554,47 @@
               </div>
             </div>
           </nav>
+          <script>
+            // Perf: the preloader is gone, so apply the menu plugin's layout class right away
+            // (.rd-navbar is display:none in style.css until it has one). Same breakpoints as js/script.js;
+            // the plugin takes over once it loads. Copied from the Devlin Leicester site.
+            (function () {
+              var nav = document.querySelector('.rd-navbar');
+              if (!nav) return;
+              var isDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+              var breakpoints = [[0, '-'], [576, '-sm-'], [768, '-md-'], [992, '-lg-'], [1200, '-xl-'], [1600, '-xxl-']];
+              var layout, deviceLayout;
+              for (var i = 0; i < breakpoints.length && window.innerWidth >= breakpoints[i][0]; i++) {
+                layout = nav.getAttribute('data' + breakpoints[i][1] + 'layout') || layout;
+                deviceLayout = nav.getAttribute('data' + breakpoints[i][1] + 'device-layout') || deviceLayout;
+              }
+              var layoutClass = (isDevice && deviceLayout) || layout;
+              if (layoutClass) {
+                nav.classList.add(layoutClass);
+                document.documentElement.classList.add(layoutClass + '-linked');
+              }
+            })();
+          </script>
         </div>
       </header>
       <div class="swiper-container swiper-slider swiper-slider-7" data-loop="true" data-autoplay="5000"
         data-simulate-touch="false" data-add-slides="1">
         <div class="swiper-wrapper text-sm-left">
-          <div class="swiper-slide swiper-slide-bg" data-slide-bg="images/project-1-1200x800-original.jpg">
+          <div class="swiper-slide swiper-slide-bg" data-slide-bg="images/project-1-1200x800-original.webp?v=30-11-26" style="background-image: url(images/project-1-1200x800-original.webp?v=30-11-26)">
 
             <div class="swiper-slide-caption section-md">
               <div class="swiper-box">
                 <h6 class="oh swiper-subtitle">
-                  <span class="d-inline-block" data-caption-animate="slideInDown" data-caption-delay="500">Expert
+                  <span class="d-inline-block" data-caption-animate="slideInDown" data-caption-delay="0">Expert
                     Flooring Solutions <br />Backed by Decades of
                     Trusted Experience.</span>
                 </h6>
                 <h3 class="swiper-title oh">
-                  <!-- <span class="d-block" data-caption-animate="slideInLeft" data-caption-delay="200">Welcome
+                  <!-- <span class="d-block" data-caption-animate="slideInLeft" data-caption-delay="0">Welcome
                     to</span><span class="d-block" data-caption-animate="slideInRight"
-                    data-caption-delay="200">Devlin</span> -->
-                  <span class="d-block" data-caption-animate="slideInLeft" data-caption-delay="200">Welcome to
-                  </span><span class="d-block" data-caption-animate="slideInRight" data-caption-delay="200">Devlin
+                    data-caption-delay="0">Devlin</span> -->
+                  <span class="d-block" data-caption-animate="slideInLeft" data-caption-delay="0">Welcome to
+                  </span><span class="d-block" data-caption-animate="slideInRight" data-caption-delay="0">Devlin
                     Carpets & Flooring</span>
                 </h3>
                 <!-- For SEO -->
@@ -585,7 +602,7 @@
                   style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">
                   Welcome to Devlin Carpets & Flooring – Wholesale Prices Across the UK</h1>
                 <a class="button button-lg button-icon button-icon-right button-blue-8" data-caption-animate="fadeInUp"
-                  data-caption-delay="500" href="contacts.html"><span class="icon mdi mdi-chevron-right"></span>Contact
+                  data-caption-delay="0" href="contacts.html"><span class="icon mdi mdi-chevron-right"></span>Contact
                   US</a>
               </div>
               <div class="swiper-content-bg-1"></div>
@@ -663,7 +680,7 @@
           data-pagination-class=".dots-custom">
           <!-- Services Creative-->
           <article class="services-creative">
-            <div class="img-loading" style="display:block;line-height:0;"><img loading="lazy"
+            <div class="img-loading" style="display:block;line-height:0;"><img
                 src="/images/products/carpet/carpet-370x230.jpg" alt="product image" width="370" height="230" /></div>
             <div class="services-creative-caption">
               <h5 class="services-creative-title">
@@ -776,7 +793,7 @@
       <div class="container-fluid container-inset-0">
         <div class="row no-gutters">
           <div class="col-md-4 col-lg-5 col-xl-6 box-transform-wrap box-transform-1">
-            <div class="box-transform" style="background-image: url(images/bg-index-12.jpg)"></div>
+            <div class="box-transform" style="background-image: url(images/bg-index-12.webp)"></div>
           </div>
           <div class="col-md-8 col-lg-7 col-xl-6 bg-image-3">
             <div class="tabs-custom tabs-custom-3" id="tabs-12">
@@ -840,7 +857,7 @@
         <div class="row g-0 row-container">
           <!-- Image column (left on desktop, top on mobile) -->
           <div class="col-md-6 ad-image-container img-loading">
-            <img loading="lazy" src="images/devlinfamilyblog.webp" alt="Devlin Wholesale team" class="ad-image" />
+            <img loading="lazy" src="images/devlinfamilyblog-600.webp" width="600" height="400" alt="Devlin Wholesale team" class="ad-image" />
           </div>
 
           <!-- Content column (right on desktop, bottom on mobile) -->
@@ -923,25 +940,25 @@
         </style>
         <div class="owl-carousel" data-items="1" data-sm-items="2" data-md-items="3" data-lg-items="4" data-margin="30"
           data-autoplay="true" data-dots="true" data-animation-in="fadeIn" data-animation-out="fadeOut">
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/westex.png"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/westex-160.webp" width="334" height="160"
               alt="Westex Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Brintons-Carpets.jpg"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Brintons-Carpets-160.webp" width="275" height="160"
               alt="Brintons Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Abingdon.webp"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Abingdon-160.webp" width="309" height="160"
               alt="Abingdon Flooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/brockway-logo.png"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/brockway-logo-160.webp" width="450" height="160"
               alt="Brockway Carpets" /></a>
           <a class="clients-creative img-loading" href="#"><img loading="lazy"
-              src="images/brands/cormar-carpet-co-logo.jpg" alt="Cormar Carpets" /></a>
+              src="images/brands/cormar-carpet-co-logo-160.webp" width="368" height="160" alt="Cormar Carpets" /></a>
           <a class="clients-creative img-loading" href="#"><img loading="lazy"
-              src="images/brands/alternative-flooring.JPG" alt="Alternative Flooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/karndean-flooring.jpg"
+              src="images/brands/alternative-flooring-160.webp" width="320" height="160" alt="Alternative Flooring" /></a>
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/karndean-flooring-160.webp" width="299" height="160"
               alt="Karndean Designflooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Amtico-logo.webp"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Amtico-logo-160.webp" width="214" height="160"
               alt="Amtico" style="max-height: 80px;" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/moduleo.png"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/moduleo-160.webp" width="286" height="160"
               alt="Moduleo" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Invictus.jpg"
+          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Invictus-160.webp" width="309" height="160"
               alt="Invictus Flooring" /></a>
         </div>
       </div>
@@ -2693,6 +2710,12 @@
                     rel="noopener noreferrer"></a>
                 </li>
               </ul>
+              <!-- KreifacX credit -->
+              <div class="kx-credit" style="margin-top: 14px;">
+                <span style="display: block; font-size: 12px; opacity: .75;">Digital Experience by</span>
+                <a href="https://kreifacx.co.uk" target="_blank" rel="noopener" aria-label="KreifacX website" style="display: inline-block;"><img src="/images/logo/KreifacX-logo-340.webp?v=30-11-26" width="340" height="63" loading="lazy" decoding="async"
+                  alt="KreifacX" style="display: block; width: 150px; height: auto; margin-top: 6px;" /></a>
+              </div>
             </div>
           </div>
 
@@ -2827,7 +2850,7 @@
             <div class="oh-desktop">
               <div class="inset-left-xl-20 wow slideInLeft">
                 <a class="brand" href="/" style="background-color: white; display: inline-block; padding: 4px;">
-                  <img src="images/logo-2.png" alt="logo image" width="180" height="49"
+                  <img src="images/logo-2-360.webp" alt="logo image" width="180" height="49"
                     style="background-color: white;" />
                 </a>
                 <p>Providing trustworthy flooring products and solutions.</p>
@@ -2865,7 +2888,7 @@
 
 
   <!-- Javascript-->
-  <script src="/js/vendor/bootstrap-5.3.0.bundle.min.js"></script>
+  <script defer src="/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26"></script>
 
 
 
@@ -2874,8 +2897,8 @@
 
 </html>
 <!-- Javascript-->
-<script src="js/core.min.js"></script>
-<script src="js/script.js"></script>
+<script src="js/core.min.js?v=30-11-26"></script>
+<script src="js/script.js?v=30-11-26"></script>
 <!-- Restore scroll on back-navigation -->
 <script>
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -2951,7 +2974,7 @@
     });
   });
 </script>
-<script src="js/cookie-consent.js"></script>
+<script defer src="js/cookie-consent.js?v=30-11-26"></script>
 </body>
 
 </html>

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/local-fonts.css" />
   <link rel="stylesheet" href="/css/bootstrap.css" />
   <link rel="stylesheet" href="/css/fonts.css" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=30-11-26" />
   <link rel="stylesheet" href="/css/fontawesome-6.4.0-all.min.css" />
   <style>
     .ie-panel {
@@ -395,39 +395,6 @@
         height="42" width="820"
         alt="You are using an outdated browser. For a faster, safer browsing experience, upgrade for free today." /></a>
   </div>
-  <div class="preloader">
-    <div class="wrapper-triangle">
-      <div class="pen">
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-        <div class="line-triangle">
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-          <div class="triangle"></div>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="page">
     <!-- Page Header-->
     <header class="section page-header">
@@ -543,6 +510,27 @@
             </div>
           </div>
         </nav>
+          <script>
+            // Perf: the preloader is gone, so apply the menu plugin's layout class right away
+            // (.rd-navbar is display:none in style.css until it has one). Same breakpoints as js/script.js;
+            // the plugin takes over once it loads. Copied from the Devlin Leicester site.
+            (function () {
+              var nav = document.querySelector('.rd-navbar');
+              if (!nav) return;
+              var isDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+              var breakpoints = [[0, '-'], [576, '-sm-'], [768, '-md-'], [992, '-lg-'], [1200, '-xl-'], [1600, '-xxl-']];
+              var layout, deviceLayout;
+              for (var i = 0; i < breakpoints.length && window.innerWidth >= breakpoints[i][0]; i++) {
+                layout = nav.getAttribute('data' + breakpoints[i][1] + 'layout') || layout;
+                deviceLayout = nav.getAttribute('data' + breakpoints[i][1] + 'device-layout') || deviceLayout;
+              }
+              var layoutClass = (isDevice && deviceLayout) || layout;
+              if (layoutClass) {
+                nav.classList.add(layoutClass);
+                document.documentElement.classList.add(layoutClass + '-linked');
+              }
+            })();
+          </script>
       </div>
     </header>
     <!-- Breadcrumbs -->
@@ -805,6 +793,12 @@
                     target="_blank" rel="noopener noreferrer"></a>
                 </li>
               </ul>
+              <!-- KreifacX credit -->
+              <div class="kx-credit" style="margin-top: 14px;">
+                <span style="display: block; font-size: 12px; opacity: .75;">Digital Experience by</span>
+                <a href="https://kreifacx.co.uk" target="_blank" rel="noopener" aria-label="KreifacX website" style="display: inline-block;"><img src="/images/logo/KreifacX-logo-340.webp?v=30-11-26" width="340" height="63" loading="lazy" decoding="async"
+                  alt="KreifacX" style="display: block; width: 150px; height: auto; margin-top: 6px;" /></a>
+              </div>
             </div>
           </div>
 

@@ -5880,7 +5880,7 @@ p+.quote-classic {
 	position: relative;
 	padding: 50px 0;
 	text-align: center;
-	background-color: #db2a19;
+	background-color: #4e4642; /* was red #db2a19; matches the banner photo so no red flash while it loads */
 }
 
 .breadcrumbs-custom-title {
@@ -7983,7 +7983,6 @@ hr+.footer-social-list {
 	text-align: center;
 	overflow: hidden;
 	min-height: 100vh;
-	opacity: 0;
 }
 
 .page.fadeIn {
@@ -19588,6 +19587,13 @@ span.img-loading--auto {
 	width: 100%;
 	max-width: 100%;
 	line-height: 0;
+}
+
+/* When lightGallery is active, hide the Bootstrap modal so the
+   lightbox shows full-screen without the modal grid overlapping. */
+body.lg-on .modal,
+body.lg-on .modal-backdrop {
+	display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
