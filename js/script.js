@@ -1964,3 +1964,18 @@
 	// Safety re-scan once everything (incl. late clones / cached images) is in.
 	window.addEventListener('load', function () { autoWrap(document); scan(document); });
 }());
+
+// Accessibility / PageSpeed "Agentic Browsing": give icon-only controls a name and drop Slick's
+// nameless listbox role. Runs after each slider builds or rebuilds its dots.
+jQuery(function ($) {
+	function nameControls() {
+		$('.owl-dot:not([aria-label])').each(function () {
+			this.setAttribute('aria-label', 'Go to slide ' + ($(this).index() + 1));
+		});
+		$('.slick-track[role="listbox"]').removeAttr('role').children('[role="option"]').removeAttr('role');
+		$('#ui-to-top:not([aria-label])').attr('aria-label', 'Back to top');
+	}
+	$(document).on('initialized.owl.carousel refreshed.owl.carousel init reInit', nameControls);
+	$(window).on('load', nameControls);
+	nameControls();
+});
