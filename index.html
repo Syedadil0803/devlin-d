@@ -825,6 +825,8 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
         var n = 0, ls = [], done = false;
         function on() { if (done) return; done = true; ls.forEach(function (l) { l.media = 'all'; }); window.dwCssReady = true; window.dispatchEvent(new Event('dw:css')); }
         css.forEach(function (u) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.media = 'print'; l.onload = l.onerror = function () { if (++n === css.length) on(); }; me.parentNode.insertBefore(l, me); ls.push(l); });
+        /* Download the main scripts at the same time as the CSS (not one after the other); they still run only once the CSS is on. */
+        ['js/core.min.js?v=30-11-26', 'js/script.js?v=30-11-26b', '/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u; me.parentNode.insertBefore(l, me); });
         setTimeout(on, 4000);
       }
       function heroOk() { hero = true; start(); }
