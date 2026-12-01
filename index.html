@@ -31,7 +31,7 @@
   <!-- Stylesheets-->
   <link rel="preload" href="/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Perf: hero photo is set by JS (data-slide-bg), so the browser finds it late. Preload it. -->
-  <link rel="preload" href="images/project-1-800x533.webp?v=01-12-26" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)" />
+  <link rel="preload" href="images/project-1-1080x720.webp?v=01-12-26" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)" />
   <link rel="preload" href="images/project-1-1200x800-original.webp?v=30-11-26" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)" />
   <style data-critical="">
 @font-face { font-family: Roboto; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/roboto-latin-variable.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -813,7 +813,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
 .img-loading::before { background: rgb(240, 240, 240); }
 .img-loading::after { display: none; }
 }
-@media (max-width:767px){.swiper-slider-7 .swiper-slide:first-child{background-image:url(images/project-1-800x533.webp?v=01-12-26)!important}}
+@media (max-width:767px){.hero-first{background-image:url(images/project-1-1080x720.webp?v=01-12-26)!important}}
 .bg-image-3 p,.ad-description,.box-icon-modern-text{color:#666}
 </style>
   <link rel="preload" href="/css/local-fonts.css?v=30-11-26" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/local-fonts.css?v=30-11-26"></noscript>
@@ -1364,7 +1364,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
       <div class="swiper-container swiper-slider swiper-slider-7" data-loop="true" data-autoplay="5000"
         data-simulate-touch="false" data-add-slides="1">
         <div class="swiper-wrapper text-sm-left">
-          <div class="swiper-slide swiper-slide-bg" data-slide-bg="images/project-1-1200x800-original.webp?v=30-11-26" style="background-image: url(images/project-1-1200x800-original.webp?v=30-11-26)">
+          <div class="swiper-slide swiper-slide-bg hero-first" data-slide-bg="images/project-1-1200x800-original.webp?v=30-11-26" style="background-image: url(images/project-1-1200x800-original.webp?v=30-11-26)">
 
             <div class="swiper-slide-caption section-md">
               <div class="swiper-box">
