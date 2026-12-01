@@ -868,6 +868,8 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
       overflow: hidden;
     }
     .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex: 0 0 100%; }
+    /* Perf: below-the-fold sections skip style/layout work until scrolled near (cuts the big task when the full CSS switches on). */
+    main.page > section ~ section ~ section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
     @media (min-width: 576px) { .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex-basis: calc((100% - 30px) / 2); } }
     @media (min-width: 992px) { .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex-basis: calc((100% - 60px) / 3); } }
     @media (max-width: 575px) { .products-offer-heading .dots-custom { flex-basis: calc(100% - 30px); min-height: 4px; } }
@@ -3789,7 +3791,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
     });
   });
 </script>
-<script defer src="js/cookie-consent.js?v=30-11-26"></script>
+<script defer src="js/cookie-consent.js?v=01-12-26"></script>
 </body>
 
 </html>
