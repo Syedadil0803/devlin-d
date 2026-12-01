@@ -828,9 +828,18 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
         setTimeout(on, 4000);
       }
       function heroOk() { hero = true; start(); }
-      var i = new Image();
-      i.onload = i.onerror = function () { requestAnimationFrame(function () { setTimeout(heroOk, 0); }); };
-      i.src = innerWidth < 768 ? 'images/project-1-1080x720.webp?v=01-12-26' : 'images/project-1-1200x800-original.webp?v=30-11-26';
+      /* Wait until the browser reports an image as the largest paint (the hero, normally), so the CSS and
+         scripts always start after it is on screen. Browsers without that signal: wait for the hero image to load. */
+      if (window.PerformanceObserver && (PerformanceObserver.supportedEntryTypes || []).indexOf('largest-contentful-paint') > -1) {
+        var po = new PerformanceObserver(function (l) {
+          if (l.getEntries().some(function (e) { return e.url; })) { po.disconnect(); setTimeout(heroOk, 0); }
+        });
+        po.observe({ type: 'largest-contentful-paint', buffered: true });
+      } else {
+        var i = new Image();
+        i.onload = i.onerror = function () { requestAnimationFrame(function () { setTimeout(heroOk, 0); }); };
+        i.src = innerWidth < 768 ? 'images/project-1-1080x720.webp?v=01-12-26' : 'images/project-1-1200x800-original.webp?v=30-11-26';
+      }
       setTimeout(heroOk, 3000);
       document.addEventListener('DOMContentLoaded', function () { dom = true; start(); });
     })();</script>
