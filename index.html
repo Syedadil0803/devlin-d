@@ -816,13 +816,28 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
 @media (max-width:767px){.hero-first{background-image:url(images/project-1-1080x720.webp?v=01-12-26)!important}}
 .bg-image-3 p,.ad-description,.box-icon-modern-text{color:#666}
 </style>
-  <script>/* Perf: switch the 4 stylesheets on together, so one arriving early can't briefly restyle the page (layout shift). */
-    var dwN = 0; function dwCss() { if (++dwN === 4) document.querySelectorAll('link[data-dw-css]').forEach(function (l) { l.onload = null; l.rel = 'stylesheet'; }); }
-    setTimeout(function () { dwN = 3; dwCss(); }, 4000);</script>
-  <link rel="preload" href="/css/local-fonts.css?v=30-11-26" as="style" data-dw-css onload="dwCss()"><noscript><link rel="stylesheet" href="/css/local-fonts.css?v=30-11-26"></noscript>
-  <link rel="preload" href="css/bootstrap.min.css?v=30-11-26" as="style" data-dw-css onload="dwCss()"><noscript><link rel="stylesheet" href="css/bootstrap.min.css?v=30-11-26"></noscript>
-  <link rel="preload" href="css/icons.subset.min.css?v=01-12-26" as="style" data-dw-css onload="dwCss()"><noscript><link rel="stylesheet" href="css/icons.subset.min.css?v=01-12-26"></noscript>
-  <link rel="preload" href="css/style.min.css?v=30-11-26" as="style" data-dw-css onload="dwCss()"><noscript><link rel="stylesheet" href="css/style.min.css?v=30-11-26"></noscript>
+  <script>/* Perf: the hero paints first with the inlined CSS. Then the 4 stylesheets load and switch on together
+     (one arriving early would briefly restyle the page), then the main scripts start (on 'dw:css'). */
+    (function () {
+      var css = ['/css/local-fonts.css?v=30-11-26', 'css/bootstrap.min.css?v=30-11-26', 'css/icons.subset.min.css?v=01-12-26', 'css/style.min.css?v=30-11-26'], me = document.currentScript, hero = false, dom = false, started = false;
+      function start() {
+        if (started || !hero || !dom) return; started = true;
+        var n = 0, ls = [], done = false;
+        function on() { if (done) return; done = true; ls.forEach(function (l) { l.media = 'all'; }); window.dwCssReady = true; window.dispatchEvent(new Event('dw:css')); }
+        css.forEach(function (u) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.media = 'print'; l.onload = l.onerror = function () { if (++n === css.length) on(); }; me.parentNode.insertBefore(l, me); ls.push(l); });
+        setTimeout(on, 4000);
+      }
+      function heroOk() { hero = true; start(); }
+      var i = new Image();
+      i.onload = i.onerror = function () { requestAnimationFrame(function () { setTimeout(heroOk, 0); }); };
+      i.src = innerWidth < 768 ? 'images/project-1-1080x720.webp?v=01-12-26' : 'images/project-1-1200x800-original.webp?v=30-11-26';
+      setTimeout(heroOk, 3000);
+      document.addEventListener('DOMContentLoaded', function () { dom = true; start(); });
+    })();</script>
+  <noscript><link rel="stylesheet" href="/css/local-fonts.css?v=30-11-26"></noscript>
+  <noscript><link rel="stylesheet" href="css/bootstrap.min.css?v=30-11-26"></noscript>
+  <noscript><link rel="stylesheet" href="css/icons.subset.min.css?v=01-12-26"></noscript>
+  <noscript><link rel="stylesheet" href="css/style.min.css?v=30-11-26"></noscript>
   <!-- Campaign Widgets -->
   <style>
     /* Hero: show slide 1's white band from the first paint, before the slider script starts */
@@ -3675,7 +3690,6 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
 
 
   <!-- Javascript-->
-  <script defer src="/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26"></script>
 
 
 
@@ -3685,23 +3699,19 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
 </html>
 <!-- Javascript-->
 <script>
-  /* Perf: main scripts start only after the hero image has painted, so phone LCP doesn't wait on them (3 s fallback). */
+  /* Perf: main scripts start after the full CSS is on (see the loader in <head>), so phone LCP doesn't wait on them. */
   (function () {
-    var done = false;
     function add(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.body.appendChild(s); }
     function go() {
-      if (done) return; done = true;
       add('js/core.min.js?v=30-11-26', function () {
         add('js/script.js?v=30-11-26b', function () {
           if (document.readyState === 'complete') jQuery(window).trigger('load');
           window.dispatchEvent(new Event('dw:js'));
+          add('/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26');
         });
       });
     }
-    var i = new Image();
-    i.onload = i.onerror = function () { requestAnimationFrame(function () { setTimeout(go, 0); }); };
-    i.src = innerWidth < 768 ? 'images/project-1-1080x720.webp?v=01-12-26' : 'images/project-1-1200x800-original.webp?v=30-11-26';
-    setTimeout(go, 3000);
+    if (window.dwCssReady) go(); else window.addEventListener('dw:css', go, { once: true });
   })();
 </script>
 <!-- Restore scroll on back-navigation -->
