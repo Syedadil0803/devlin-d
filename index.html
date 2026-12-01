@@ -826,7 +826,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
         function on() { if (done) return; done = true; ls.forEach(function (l) { l.media = 'all'; }); window.dwCssReady = true; window.dispatchEvent(new Event('dw:css')); }
         css.forEach(function (u) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.media = 'print'; l.onload = l.onerror = function () { if (++n === css.length) on(); }; me.parentNode.insertBefore(l, me); ls.push(l); });
         /* Download the main scripts at the same time as the CSS (not one after the other); they still run only once the CSS is on. */
-        ['js/core.min.js?v=30-11-26', 'js/script.js?v=30-11-26b', '/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u; me.parentNode.insertBefore(l, me); });
+        ['js/core.min.js?v=30-11-26', 'js/script.js?v=30-11-26b'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u; me.parentNode.insertBefore(l, me); });
         setTimeout(on, 4000);
       }
       function heroOk() { hero = true; start(); }
@@ -1613,7 +1613,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
       <div class="container-fluid container-inset-0">
         <div class="row no-gutters">
           <div class="col-md-4 col-lg-5 col-xl-6 box-transform-wrap box-transform-1">
-            <div class="box-transform" style="background-image: url(images/bg-index-12.webp)"></div>
+            <div class="box-transform" data-dw-bg="images/bg-index-12.webp"></div>
           </div>
           <div class="col-md-8 col-lg-7 col-xl-6 bg-image-3">
             <div class="tabs-custom tabs-custom-3" id="tabs-12">
@@ -3720,6 +3720,8 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
         add('js/script.js?v=30-11-26b', function () {
           if (document.readyState === 'complete') jQuery(window).trigger('load');
           window.dispatchEvent(new Event('dw:js'));
+          /* Below-the-fold backgrounds start only now, so they don't share the phone's connection with the CSS and scripts. */
+          document.querySelectorAll('[data-dw-bg]').forEach(function (el) { el.style.backgroundImage = 'url(' + el.getAttribute('data-dw-bg') + ')'; });
           add('/js/vendor/bootstrap-5.3.0.bundle.min.js?v=30-11-26');
         });
       });
