@@ -2253,11 +2253,16 @@
           var hero = document.getElementById('after-header'), v = hero.querySelector('video'), go = false;
           v.play = function () { return go ? HTMLMediaElement.prototype.play.call(v) : Promise.resolve(); }; // the slider would start it straight away
           function textIn() { hero.classList.remove('hero-wait'); } // text and panel slide in
+          function videoIn() { if (!go) { go = true; v.play(); } }
+          var left = hero.querySelectorAll('.animated'), done = 0;   // the left side's text and button
+          hero.addEventListener('animationend', function (e) {
+            if ([].indexOf.call(left, e.target) > -1 && ++done === left.length) videoIn(); // left side finished: now the video
+          });
           function photoIn() {
             v.preload = 'auto'; v.load();                            // photo is in: start loading the video
             setTimeout(function () {
               textIn();
-              setTimeout(function () { go = true; v.play(); }, 900); // then the video
+              setTimeout(videoIn, 3500);                             // backup in case the slide-ins never report finishing
             }, 250);                                                 // let the photo be seen on its own first
           }
           var img = new Image();
