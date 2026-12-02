@@ -31,7 +31,7 @@
   <link rel="preload" href="/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/materialdesignicons-webfont.woff2" as="font" type="font/woff2" crossorigin />
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } .page-header { view-transition-name: site-header; position: relative; z-index: 1000; } ::view-transition-old(site-header) { display: none; } ::view-transition-group(site-header), ::view-transition-new(site-header) { animation: none; } }</style><script>/* Back/Forward: the page comes back already drawn, so skip the page fade */addEventListener("pagereveal",function(e){var a=window.navigation&&navigation.activation;if(e.viewTransition&&a&&a.navigationType==="traverse")e.viewTransition.skipTransition()})</script>
-  <link rel="preload" href="/images/grid-gallery-6-1200x800-original.jpg" as="image" fetchpriority="high" />
+  <link rel="preload" href="/images/minworth-hero.webp" as="image" type="image/webp" fetchpriority="high" />
   <!-- Fast loading (start): made by tools/build-pages.js, do not edit by hand -->
   <!-- Chrome: wait until the whole header has arrived before showing this page, so it never flashes blank on slow connections -->
   <link rel="expect" href="#after-header" blocking="render">
@@ -5387,10 +5387,11 @@
         </div>
       </header>
       <!-- Hero image carousel -->
-      <div id="after-header" class="swiper-container swiper-slider swiper-slider-7" data-loop="true" data-autoplay="5000"
+      <!-- Tiny blurred copy of the first photo, built in: shows instantly while the real photo loads, instead of white -->
+      <div id="after-header" style="background:#07222f url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASogABYAPuVepk2pJSOiMAwBIByJZQDDrCGsC/7Sr2FMpMezQSz5CAD3iqFU0MweIePSaEtYvdWk8ojEnRHOQoug0fd8UTMad2DKrw3Pkpwj0QorVBT01b8mwgui6j66M0NgCYgIbqpCW/M0dero3oAGivo9OUNl+vxvaiHgAAA=) center/cover" class="swiper-container swiper-slider swiper-slider-7" data-loop="true" data-autoplay="5000"
         data-simulate-touch="false" data-add-slides="1">
         <div class="swiper-wrapper text-sm-left">
-          <div class="swiper-slide swiper-slide-bg" data-slide-bg="images/grid-gallery-6-1200x800-original.jpg" style="background-image: url(/images/grid-gallery-6-1200x800-original.jpg);">
+          <div class="swiper-slide swiper-slide-bg" data-slide-bg="/images/minworth-hero.webp" style="background-image: url(/images/minworth-hero.webp);">
             <div class="swiper-slide-caption section-md">
               <div class="swiper-box">
                 <h6 class="oh swiper-subtitle">
