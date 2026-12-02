@@ -1,7 +1,7 @@
 .service-journey {
   background: #f6f6f6;
   padding: 0 0 18px;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden made the section its own small scroll box (inner scrollbar) */
 }
 
 .service-journey .container,
