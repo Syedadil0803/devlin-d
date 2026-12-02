@@ -87,14 +87,6 @@
 
 	// Initialize scripts that require a loaded page
 	$window.on('load', function () {
-		// Add back/forward detection FIRST
-		window.addEventListener('pageshow', function (event) {
-			if (event.persisted) {
-				plugins.preloader.removeClass('loaded');
-				window.location.reload();
-			}
-		});
-
 		// Page loader & Page transition
 		if (plugins.preloader.length && !isNoviBuilder) {
 			pageTransition({
@@ -163,7 +155,9 @@
 		}
 
 		// WOW
-		if ($html.hasClass("wow-animation") && plugins.wow.length && !isNoviBuilder && isDesktop) {
+		// Back/Forward reload: the visitor is already looking at these blocks, so don't hide them and slide them in again
+		var backForward = window.performance && performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+		if ($html.hasClass("wow-animation") && plugins.wow.length && !isNoviBuilder && isDesktop && !backForward) {
 			new WOW().init();
 		}
 
@@ -266,6 +260,11 @@
 		 * @param {object} swiper - swiper slider
 		 */
 		function toggleSwiperCaptionAnimation(swiper) {
+			// First slide: its text is on screen from the first paint, so leave it there. Hiding it and sliding it
+			// back in made the hero flicker on every page load. Later slides still animate as before.
+			if (swiper.dwStart === undefined) swiper.dwStart = swiper.activeIndex;
+			if (!swiper.dwMoved && swiper.activeIndex === swiper.dwStart) return;
+			swiper.dwMoved = true;
 			var prevSlide = $(swiper.container).find("[data-caption-animate]"),
 				nextSlide = $(swiper.slides[swiper.activeIndex]).find("[data-caption-animate]"),
 				delay,
@@ -1023,7 +1022,7 @@
 					}
 				}
 
-				swiperSlide.end()
+				swiperSlide.not(swiperSlide.first())
 					.find("[data-caption-animate]")
 					.addClass("not-animated")
 					.end();
@@ -1072,6 +1071,10 @@
 						return function (swiper) {
 							toggleSwiperInnerVideos(swiper);
 							toggleSwiperCaptionAnimation(swiper);
+							// The panel behind the first slide's text is already on screen from the first paint: show it at once
+							// instead of growing it in again when the slider starts (that was the homepage hero flicker).
+							var dwBg = $(swiper.slides[swiper.activeIndex]).find('[class*="swiper-content-bg"]').css('transition', 'opacity .6s ease-in-out .5s');
+							if (dwBg.length) { dwBg[0].offsetWidth; setTimeout(function () { dwBg.css('transition', ''); }, 1200); }
 
 							var $swiper = $(s);
 
