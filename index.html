@@ -825,7 +825,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
   <script>/* Perf: the hero paints first with the inlined CSS. Then the 4 stylesheets load and switch on together
      (one arriving early would briefly restyle the page), then the main scripts start (on 'dw:css'). */
     (function () {
-      var css = ['/css/local-fonts.css?v=02-12-26', 'css/bootstrap.min.css?v=02-12-26', 'css/icons.subset.min.css?v=02-12-26', 'css/style.min.css?v=02-12-26'], me = document.currentScript, hero = false, dom = false, started = false;
+      var css = ['/css/local-fonts.css?v=02-12-26', 'css/bootstrap.min.css?v=02-12-26', 'css/icons.subset.min.css?v=02-12-26', 'css/style.min.css?v=07-12-26'], me = document.currentScript, hero = false, dom = false, started = false;
       /* Back/Forward or a #link: the page opens lower down, past the built-in CSS, so load the full CSS before showing it */
       var bf = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type==='back_forward') || location.hash.length>1;
       function start() {
@@ -857,7 +857,7 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
   <noscript><link rel="stylesheet" href="/css/local-fonts.css?v=02-12-26"></noscript>
   <noscript><link rel="stylesheet" href="css/bootstrap.min.css?v=02-12-26"></noscript>
   <noscript><link rel="stylesheet" href="css/icons.subset.min.css?v=02-12-26"></noscript>
-  <noscript><link rel="stylesheet" href="css/style.min.css?v=02-12-26"></noscript>
+  <noscript><link rel="stylesheet" href="css/style.min.css?v=07-12-26"></noscript>
   <!-- Campaign Widgets -->
   <style>
     /* Hero: show slide 1's white band from the first paint, before the slider script starts */
@@ -888,8 +888,6 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
       overflow: hidden;
     }
     .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex: 0 0 100%; }
-    /* Perf: below-the-fold sections skip style/layout work until scrolled near (cuts the big task when the full CSS switches on). */
-    main.page > section ~ section ~ section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
     @media (min-width: 576px) { .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex-basis: calc((100% - 30px) / 2); } }
     @media (min-width: 992px) { .owl-carousel.owl-style-3:not(.owl-loaded) > * { flex-basis: calc((100% - 60px) / 3); } }
     @media (max-width: 575px) { .products-offer-heading .dots-custom { flex-basis: calc(100% - 30px); min-height: 4px; } }
@@ -1769,26 +1767,26 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
         </style>
         <div class="owl-carousel" data-items="1" data-sm-items="2" data-md-items="3" data-lg-items="4" data-margin="30"
           data-autoplay="true" data-dots="true" data-animation-in="fadeIn" data-animation-out="fadeOut">
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/westex-160.webp" width="334" height="160"
-              alt="Westex Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Brintons-Carpets-160.webp" width="275" height="160"
-              alt="Brintons Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Abingdon-160.webp" width="309" height="160"
-              alt="Abingdon Flooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/brockway-logo-160.webp" width="450" height="160"
-              alt="Brockway Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy"
-              src="images/brands/cormar-carpet-co-logo-160.webp" width="368" height="160" alt="Cormar Carpets" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy"
-              src="images/brands/alternative-flooring-160.webp" width="320" height="160" alt="Alternative Flooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/karndean-flooring-160.webp" width="299" height="160"
-              alt="Karndean Designflooring" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Amtico-logo-160.webp" width="214" height="160"
-              alt="Amtico" style="max-height: 80px;" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/moduleo-160.webp" width="286" height="160"
-              alt="Moduleo" /></a>
-          <a class="clients-creative img-loading" href="#"><img loading="lazy" src="images/brands/Invictus-160.webp" width="309" height="160"
-              alt="Invictus Flooring" /></a>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/westex-160.webp" width="334" height="160"
+              alt="Westex Carpets" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/Brintons-Carpets-160.webp" width="275" height="160"
+              alt="Brintons Carpets" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/Abingdon-160.webp" width="309" height="160"
+              alt="Abingdon Flooring" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/brockway-logo-160.webp" width="450" height="160"
+              alt="Brockway Carpets" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy"
+              src="images/brands/cormar-carpet-co-logo-160.webp" width="368" height="160" alt="Cormar Carpets" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy"
+              src="images/brands/alternative-flooring-160.webp" width="320" height="160" alt="Alternative Flooring" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/karndean-flooring-160.webp" width="299" height="160"
+              alt="Karndean Designflooring" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/Amtico-logo-160.webp" width="214" height="160"
+              alt="Amtico" style="max-height: 80px;" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/moduleo-160.webp" width="286" height="160"
+              alt="Moduleo" /></div>
+          <div class="clients-creative img-loading"><img loading="lazy" src="images/brands/Invictus-160.webp" width="309" height="160"
+              alt="Invictus Flooring" /></div>
         </div>
       </div>
     </section>
@@ -3437,43 +3435,43 @@ html:not(.lt-ie10) .not-animated { opacity: 0; }
             data-animation-in="fadeIn"
             data-animation-out="fadeOut"
           >
-            <a class="clients-creative img-loading" href="#"
+            <div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/westex.png"
                 alt="image"
                 width="270"
-                height="143" /></a
-            ><a class="clients-creative img-loading" href="#"
+                height="143" /></div
+            ><div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/Brintons-Carpets.jpg"
                 alt="image"
                 width="270"
-                height="143" /></a
-            ><a class="clients-creative img-loading" href="#"
+                height="143" /></div
+            ><div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/Abingdon.webp"
                 alt="image"
                 width="270"
-                height="143" /></a
-            ><a class="clients-creative img-loading" href="#"
+                height="143" /></div
+            ><div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/brockway-logo.png"
                 alt="image"
                 width="270"
-                height="143" /></a
-            ><a class="clients-creative img-loading" href="#"
+                height="143" /></div
+            ><div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/cormar-carpet-co-logo.jpg"
                 alt="image"
                 width="270"
-                height="143" /></a
-            ><a class="clients-creative img-loading" href="#"
+                height="143" /></div
+            ><div class="clients-creative img-loading"
               ><img loading="lazy"
                 src="images/brands/Invictus.jpg"
                 alt="image"
                 width="270"
                 height="143"
-            /></a>
+            /></div>
           </div>
         </div>
       </section> -->

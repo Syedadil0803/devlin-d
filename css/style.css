@@ -1579,29 +1579,6 @@ a[href*='mailto'] {
 }
 
 @media (min-width: 992px) {
-	.desktop .clients-creative:hover {
-		border-color: transparent;
-	}
-
-	.desktop .clients-creative:hover::before,
-	.desktop .clients-creative:hover::after {
-		transform: none;
-	}
-
-	.desktop .clients-creative:hover::before {
-		border-color: #db2a19 transparent #db2a19 transparent;
-	}
-
-	.desktop .clients-creative:hover::after {
-		border-color: transparent #db2a19 transparent #db2a19;
-	}
-
-	.desktop .clients-creative:hover img {
-		transform: scale(0.9);
-	}
-}
-
-@media (min-width: 992px) {
 	.box-style-1 {
 		margin-top: 10px;
 		margin-left: 30px;
@@ -7802,23 +7779,6 @@ hr+.footer-social-list {
 
 	.desktop .team-modern-social-list li:nth-child(10) {
 		transition-delay: 450ms;
-	}
-
-	.desktop .team-modern:hover {
-		transform: translate3d(0, -20px, 0);
-	}
-
-	.desktop .team-modern:hover::before {
-		top: -12px;
-		right: -12px;
-		bottom: -24px;
-		left: -12px;
-		opacity: 1;
-		visibility: visible;
-	}
-
-	.desktop .team-modern:hover .team-modern-social-list li {
-		transform: none;
 	}
 }
 
