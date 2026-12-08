@@ -1451,6 +1451,12 @@
 			}
 		}
 
+		// Popup: show the tile's tiny preview behind the photo while the full photo downloads
+		$(document).on('onAferAppendSlide.lg', function (e, i) {
+			var lg = $(e.target).data('lightGallery'), img = lg && lg.$items.eq(i).find('img')[0];
+			if (img && img.style.backgroundImage) lg.$slide.eq(i).find('.lg-img-wrap').css('background', img.style.backgroundImage + ' center/contain no-repeat content-box');
+		});
+
 		// lightGallery
 		if (plugins.lightGallery.length) {
 			for (var i = 0; i < plugins.lightGallery.length; i++) {
